@@ -1,6 +1,6 @@
-=== Gratis Installer ===
+=== Juslintek Suite Hub ===
 Contributors: juslintek
-Tags: installer, suite, plugins, management, activation
+Tags: suite, plugins, management, activation, wp-cli
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -8,50 +8,46 @@ Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-One-click overview and activation for the entire Gratis plugin suite.
+Overview and one-click activation for installed Juslintek WordPress suite plugins via wp-admin and WP-CLI.
 
 == Description ==
 
-One-click overview and activation for the entire Gratis plugin suite.
+Juslintek Suite Hub provides a single management screen under **Plugins -> Juslintek Suite** and WP-CLI commands (`wp juslintek-hub`) to inspect installation status and activate installed plugins in the Juslintek suite.
 
-Part of the Gratis suite — a collection of free, no-upsell WordPress plugins.
+Distributed directly via GitHub (`https://github.com/juslintek/juslintek-suite-hub`).
 
 **Features:**
 
-* Single-screen overview of every Gratis plugin
-* One-click activation of installed plugins
-* WP-CLI activate and status commands
-
-**Philosophy:**
-
-Everything is free. No "Pro" version, no locked features, no nag screens. Optional managed cloud services may be offered separately to cover infrastructure costs.
+* Single-screen status overview of all 32 Juslintek suite plugins grouped by category
+* One-click activation of installed plugins from wp-admin
+* WP-CLI `wp juslintek-hub status` and `wp juslintek-hub activate [--category=<cat>]` commands
 
 == Installation ==
 
-1. Upload the plugin folder to `/wp-content/plugins/`.
+1. Download the plugin archive from GitHub and extract it to `/wp-content/plugins/juslintek-suite-hub/`.
 2. Activate the plugin through the **Plugins** menu in WordPress.
-3. Configure it from its settings screen in the WordPress admin.
+3. Open **Plugins -> Juslintek Suite** to view installed modules or activate them.
 
 == Frequently Asked Questions ==
 
-= Is this plugin really free? =
+= Does this plugin download or install plugins remotely? =
 
-Yes. Everything is free — no "Pro" version, no locked features, and no nag screens. Optional managed cloud services may be offered separately to cover infrastructure costs.
+No. It inspects locally installed plugins in `wp-content/plugins/` and activates those already present on disk.
 
 = Does this plugin make external HTTP requests? =
 
-No. Unless you explicitly configure an external service (such as a CDN or SMTP host), the plugin does not phone home or send analytics.
+No. It does not make outbound network requests or send telemetry.
 
 = Where do I get support? =
 
-Open an issue on the plugin's GitHub repository.
+Open an issue on the plugin's GitHub repository at `https://github.com/juslintek/juslintek-suite-hub`.
 
 == Changelog ==
 
 = 1.0.0 =
-* Initial public release.
+* Rebranded to Juslintek Suite Hub (`juslintek-suite-hub`) with updated `juslintek-*` plugin registry and `wp juslintek-hub` WP-CLI commands.
 
 == Upgrade Notice ==
 
 = 1.0.0 =
-Initial public release.
+Rebranded to Juslintek Suite Hub (`juslintek-suite-hub`).

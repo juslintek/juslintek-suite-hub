@@ -36,8 +36,18 @@ jobs:
         run: |
           php -r '
           $slug = basename(getcwd());
-          $main = $slug . ".php";
-          if (!is_file($main)) { fwrite(STDERR, "Missing main file: $main\n"); exit(1); }
+          $matches = [];
+          foreach (glob("*.php") ?: [] as $file) {
+              $head = substr((string) file_get_contents($file), 0, 8192);
+              if (preg_match("/^\s*\*?\s*Plugin Name:\s*(.+)$/mi", $head)) {
+                  $matches[] = $file;
+              }
+          }
+          if (count($matches) !== 1) {
+              fwrite(STDERR, "Expected exactly 1 plugin main PHP file with Plugin Name header, found " . count($matches) . "\n");
+              exit(1);
+          }
+          $main = $matches[0];
           $head = substr((string) file_get_contents($main), 0, 8192);
           foreach (["Plugin Name:", "Version:", "Requires PHP:", "License:"] as $req) {
               if (stripos($head, $req) === false) { fwrite(STDERR, "Missing header $req in $main\n"); exit(1); }
@@ -49,5 +59,5 @@ jobs:
           preg_match("/Stable tag:\s*([^\r\n]+)/i", $rt, $ms);
           $stag = trim($ms[1] ?? "");
           if ($ver === "" || $ver !== $stag) { fwrite(STDERR, "Version ($ver) != Stable tag ($stag)\n"); exit(1); }
-          echo "Header and readme.txt valid ($slug v$ver)\n";
+          echo "Header and readme.txt valid ($main in $slug v$ver)\n";
           '

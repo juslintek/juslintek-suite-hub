@@ -1,56 +1,56 @@
 <?php declare(strict_types=1);
 
-namespace Gratis\Installer;
+namespace Juslintek\SuiteHub;
 
 defined('ABSPATH') || exit;
 
 /**
- * Suite overview screen + one-click activation, plus WP-CLI commands.
+ * Suite overview screen and one-click activation, plus WP-CLI commands.
  */
 final class Installer {
 
     private const PLUGINS = [
         'core' => [
-            'juslintek/gratis-cache'    => 'Gratis Cache — Performance, Redis, tracing',
-            'juslintek/gratis-backup'   => 'Backup — Stream-first, scheduled',
-            'juslintek/gratis-fleet'    => 'Fleet — Multi-site management',
-            'juslintek/gratis-seo'      => 'SEO — Meta tags, sitemap, schema',
-            'juslintek/gratis-security' => 'Security — WAF, malware scan, 2FA',
+            'juslintek/juslintek-cache'         => 'Cache — Performance, Redis, tracing',
+            'juslintek/juslintek-backup'        => 'Backup — Stream-first, scheduled',
+            'juslintek/juslintek-fleet-manager' => 'Fleet Manager — Multi-site management',
+            'juslintek/juslintek-seo-toolkit'   => 'SEO Toolkit — Meta tags, sitemap, schema',
+            'juslintek/juslintek-security'      => 'Security — WAF, malware scan, 2FA',
         ],
         'content' => [
-            'juslintek/gratis-builder' => 'Builder — Patterns, directory, AI REST API',
-            'juslintek/gratis-forms'   => 'Forms — Conditional logic, Stripe',
-            'juslintek/gratis-media'   => 'Media — Folders, gallery',
-            'juslintek/gratis-tables'  => 'Tables — Sortable, searchable, CSV import',
-            'juslintek/gratis-reviews' => 'Reviews — Ratings, testimonials, schema',
+            'juslintek/juslintek-block-builder' => 'Block Builder — Patterns, directory, AI REST API',
+            'juslintek/juslintek-forms'         => 'Forms — Conditional logic, Stripe',
+            'juslintek/juslintek-media-folders' => 'Media Folders — Folders, gallery',
+            'juslintek/juslintek-tables'        => 'Tables — Sortable, searchable, CSV import',
+            'juslintek/juslintek-reviews'       => 'Reviews — Ratings, testimonials, schema',
         ],
         'marketing' => [
-            'juslintek/gratis-analytics' => 'Analytics — Privacy-first',
-            'juslintek/gratis-crm'       => 'CRM — Contacts, tags, campaigns',
-            'juslintek/gratis-popup'     => 'Popup — Exit intent, scroll, timed',
-            'juslintek/gratis-social'    => 'Social — Share buttons',
-            'juslintek/gratis-mail'      => 'Mail — SMTP, logs, templates',
-            'juslintek/gratis-notify'    => 'Notify — Push notifications',
+            'juslintek/juslintek-analytics'          => 'Analytics — Privacy-first',
+            'juslintek/juslintek-crm'                => 'CRM — Contacts, tags, campaigns',
+            'juslintek/juslintek-popups'             => 'Popups — Exit intent, scroll, timed',
+            'juslintek/juslintek-social-share'       => 'Social Share — Share buttons',
+            'juslintek/juslintek-smtp-mail'          => 'SMTP Mail — SMTP, logs, templates',
+            'juslintek/juslintek-push-notifications' => 'Push Notifications — Web push and polling',
         ],
         'business' => [
-            'juslintek/gratis-commerce'  => 'Commerce — Products, Stripe checkout',
-            'juslintek/gratis-invoice'   => 'Invoice — PDF, multi-currency',
-            'juslintek/gratis-booking'   => 'Booking — Appointments, calendar',
-            'juslintek/gratis-affiliate' => 'Affiliate — Referrals, commissions',
+            'juslintek/juslintek-commerce'  => 'Commerce — Products, Stripe checkout',
+            'juslintek/juslintek-invoices'  => 'Invoices — PDF, multi-currency',
+            'juslintek/juslintek-booking'   => 'Booking — Appointments, calendar',
+            'juslintek/juslintek-affiliate' => 'Affiliate — Referrals, commissions',
         ],
         'advanced' => [
-            'juslintek/gratis-ai'         => 'AI — BYOM, content generation, Abilities',
-            'juslintek/gratis-automation' => 'Automation — Triggers, actions, workflows',
-            'juslintek/gratis-learn'      => 'Learn — Courses, lessons, quizzes',
-            'juslintek/gratis-community'  => 'Community — Profiles, activity, messaging',
-            'juslintek/gratis-translate'  => 'Translate — Multilingual, hreflang',
-            'juslintek/gratis-access'     => 'Access — Membership, content restriction',
-            'juslintek/gratis-project'    => 'Project — Tasks, Kanban boards',
-            'juslintek/gratis-events'     => 'Events — Calendar, RSVP, iCal',
-            'juslintek/gratis-comply'     => 'Comply — GDPR, cookie consent',
-            'juslintek/gratis-cdn'        => 'CDN — Asset fingerprinting, rewriting',
-            'juslintek/gratis-devtools'   => 'DevTools — Staging, migrations',
-            'juslintek/gratis-db'         => 'DB — SQLite mode, scanner',
+            'juslintek/juslintek-ai-assistant'    => 'AI Assistant — BYOM, content generation, Abilities',
+            'juslintek/juslintek-automation'      => 'Automation — Triggers, actions, workflows',
+            'juslintek/juslintek-lms'             => 'LMS — Courses, lessons, quizzes',
+            'juslintek/juslintek-community'       => 'Community — Profiles, activity, messaging',
+            'juslintek/juslintek-translate'       => 'Translate — Multilingual, hreflang',
+            'juslintek/juslintek-access-control'  => 'Access Control — Membership, content restriction',
+            'juslintek/juslintek-projects'        => 'Projects — Tasks, Kanban boards',
+            'juslintek/juslintek-events'          => 'Events — Calendar, RSVP, iCal',
+            'juslintek/juslintek-consent-privacy' => 'Consent & Privacy — Cookie consent, privacy tools',
+            'juslintek/juslintek-cdn'             => 'CDN — Asset fingerprinting, rewriting',
+            'juslintek/juslintek-devtools'        => 'DevTools — Staging, migrations',
+            'juslintek/juslintek-database-tools'  => 'Database Tools — SQLite mode, scanner',
         ],
     ];
 
@@ -58,10 +58,10 @@ final class Installer {
     public static function addPage(): void {
         add_submenu_page(
             'plugins.php',
-            __('Gratis Suite', 'gratis-installer'),
-            __('⚡ Gratis Suite', 'gratis-installer'),
+            __('Juslintek Suite', 'juslintek-suite-hub'),
+            __('Juslintek Suite', 'juslintek-suite-hub'),
             'activate_plugins',
-            'gratis-installer',
+            'juslintek-suite-hub',
             [__CLASS__, 'renderPage']
         );
     }
@@ -72,16 +72,17 @@ final class Installer {
         return file_exists(WP_PLUGIN_DIR . '/' . $candidate) ? $candidate : null;
     }
 
-    /** Activate an installed-but-inactive Gratis plugin (nonce + cap gated). */
+    /** Activate an installed-but-inactive Juslintek plugin (nonce + cap gated). */
     public static function handle_activate(): void {
         if (! current_user_can('activate_plugins')) {
-            wp_die(esc_html__('You do not have permission to do that.', 'gratis-installer'));
+            wp_die(esc_html__('You do not have permission to do that.', 'juslintek-suite-hub'));
         }
-        check_admin_referer('gratis_installer_activate');
+        check_admin_referer('juslintek_hub_activate');
 
         // Nonce + capability verified above.
-        $slug = isset($_POST['slug']) ? sanitize_key(wp_unslash($_POST['slug'])) : '';
-        $file = $slug !== '' ? self::pluginFile($slug) : null;
+        $slug    = isset($_POST['slug']) ? sanitize_key(wp_unslash($_POST['slug'])) : '';
+        $allowed = array_map('basename', array_keys(array_merge(...array_values(self::PLUGINS))));
+        $file    = ($slug !== '' && in_array($slug, $allowed, true)) ? self::pluginFile($slug) : null;
 
         $result = '0';
         if ($file !== null) {
@@ -91,7 +92,7 @@ final class Installer {
         }
 
         wp_safe_redirect(add_query_arg(
-            ['page' => 'gratis-installer', 'gratis_activated' => $result],
+            ['page' => 'juslintek-suite-hub', 'juslintek_hub_activated' => $result],
             admin_url('plugins.php')
         ));
         exit;
@@ -100,21 +101,21 @@ final class Installer {
     /** Render the suite overview table. */
     public static function renderPage(): void {
         if (! current_user_can('activate_plugins')) {
-            wp_die(esc_html__('You do not have permission to access this page.', 'gratis-installer'));
+            wp_die(esc_html__('You do not have permission to access this page.', 'juslintek-suite-hub'));
         }
         require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
-        echo '<div class="wrap"><h1>' . esc_html__('⚡ Gratis Suite Installer', 'gratis-installer') . '</h1>';
-        echo '<p>' . esc_html__('Install and activate the complete free WordPress ecosystem. Replaces $4,500+/yr in paid plugins.', 'gratis-installer') . '</p>';
+        echo '<div class="wrap"><h1>' . esc_html__('Juslintek Suite Hub', 'juslintek-suite-hub') . '</h1>';
+        echo '<p>' . esc_html__('Overview and one-click activation for installed Juslintek suite plugins.', 'juslintek-suite-hub') . '</p>';
 
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display flag.
-        if (isset($_GET['gratis_activated'])) {
+        if (isset($_GET['juslintek_hub_activated'])) {
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display flag.
-            $ok    = '1' === sanitize_key(wp_unslash($_GET['gratis_activated']));
+            $ok    = '1' === sanitize_key(wp_unslash($_GET['juslintek_hub_activated']));
             $class = $ok ? 'notice-success' : 'notice-error';
             $text  = $ok
-                ? __('Plugin activated.', 'gratis-installer')
-                : __('Could not activate the plugin.', 'gratis-installer');
+                ? __('Plugin activated.', 'juslintek-suite-hub')
+                : __('Could not activate the plugin.', 'juslintek-suite-hub');
             echo '<div class="notice ' . esc_attr($class) . ' is-dismissible"><p>' . esc_html($text) . '</p></div>';
         }
 
@@ -127,8 +128,8 @@ final class Installer {
             echo '</tbody></table>';
         }
 
-        echo '<p style="margin-top:24px"><strong>' . esc_html__('Install via WP-CLI:', 'gratis-installer') . '</strong></p>';
-        echo '<pre style="background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px">wp gratis-install status</pre>';
+        echo '<p style="margin-top:24px"><strong>' . esc_html__('Manage via WP-CLI:', 'juslintek-suite-hub') . '</strong></p>';
+        echo '<pre style="background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px">wp juslintek-hub status</pre>';
         echo '</div>';
     }
 
@@ -139,11 +140,11 @@ final class Installer {
         $active    = $installed && is_plugin_active($file);
 
         if ($active) {
-            $status = '<span style="color:#22c55e">' . esc_html__('✓ Active', 'gratis-installer') . '</span>';
+            $status = '<span style="color:#22c55e">' . esc_html__('Active', 'juslintek-suite-hub') . '</span>';
         } elseif ($installed) {
-            $status = '<span style="color:#d97706">' . esc_html__('Installed (inactive)', 'gratis-installer') . '</span>';
+            $status = '<span style="color:#d97706">' . esc_html__('Installed (inactive)', 'juslintek-suite-hub') . '</span>';
         } else {
-            $status = '<span style="color:#94a3b8">' . esc_html__('Not installed', 'gratis-installer') . '</span>';
+            $status = '<span style="color:#94a3b8">' . esc_html__('Not installed', 'juslintek-suite-hub') . '</span>';
         }
 
         echo '<tr><td><strong>' . esc_html($slug) . '</strong><br><small>' . esc_html($desc) . '</small></td>';
@@ -151,10 +152,10 @@ final class Installer {
 
         if ($installed && ! $active) {
             echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
-            wp_nonce_field('gratis_installer_activate');
-            echo '<input type="hidden" name="action" value="gratis_installer_activate">';
+            wp_nonce_field('juslintek_hub_activate');
+            echo '<input type="hidden" name="action" value="juslintek_hub_activate">';
             echo '<input type="hidden" name="slug" value="' . esc_attr($slug) . '">';
-            submit_button(__('Activate', 'gratis-installer'), 'small', 'submit', false);
+            submit_button(__('Activate', 'juslintek-suite-hub'), 'small', 'submit', false);
             echo '</form>';
         } else {
             echo '&mdash;';
@@ -186,12 +187,12 @@ final class Installer {
             }
         }
 
-        \WP_CLI::log('Gratis Suite: ' . $installed . '/' . count($all) . ' installed, ' . $active . ' active');
+        \WP_CLI::log('Juslintek Suite: ' . $installed . '/' . count($all) . ' installed, ' . $active . ' active');
         \WP_CLI::log('Categories: ' . implode(', ', array_keys(self::PLUGINS)));
     }
 
     /**
-     * Activate all installed Gratis plugins.
+     * Activate all installed Juslintek plugins.
      *
      * [--category=<cat>]
      * : Limit to a category (core, content, marketing, business, advanced).
@@ -216,7 +217,7 @@ final class Installer {
                 continue;
             }
             if (is_plugin_active($file)) {
-                \WP_CLI::log("  ✓ {$slug} (already active)");
+                \WP_CLI::log("  [active] {$slug}");
                 ++$activated;
                 continue;
             }
@@ -224,7 +225,7 @@ final class Installer {
             if (is_wp_error($result)) {
                 \WP_CLI::warning("  ! {$slug}: " . $result->get_error_message());
             } else {
-                \WP_CLI::log("  → activated {$slug}");
+                \WP_CLI::log("  -> activated {$slug}");
                 ++$activated;
             }
         }
